@@ -576,7 +576,10 @@ export class MarkdownStorageManager {
     }
 
     // 6. Sessions Index (found anywhere in the vault; created under _system/)
-    const entryText = `- [[${entityName}]]\n  - 主な内容: ${params.overview.trim()}\n`;
+    // Collapse internal newlines so a multi-paragraph overview stays a single
+    // bullet sub-item instead of breaking the index's nested-list structure.
+    const overviewOneLine = params.overview.trim().replace(/\s*\n+\s*/g, ' ');
+    const entryText = `- [[${entityName}]]\n  - 主な内容: ${overviewOneLine}\n`;
     const indexPath = await this.resolvePath(SESSIONS_INDEX, index);
     if (indexPath) {
       let indexContent = await fs.readFile(indexPath, 'utf-8');
