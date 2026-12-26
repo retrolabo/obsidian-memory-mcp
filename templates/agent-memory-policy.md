@@ -10,7 +10,7 @@ tags:
 <!--
 このファイルの扱い（編集する人・エージェント向け）
 - 正本はこのファイル。Claude Code と Antigravity の両方に、セッション開始時の hook
-  （~/.claude/hooks/obsidian-rules-index.mjs）が中身をそのまま注入する。
+  （このリポジトリの integrations/obsidian-rules-index.mjs）が中身をそのまま注入する。
 - ここに書いてよいのは「どのエージェントでも同じに当てはまる obsidian-memory の使い方」だけ。
   - 書かない: 特定エージェントの機能名（auto-memory、Skill、サブエージェント、settings.json など）、
     特定エージェントの設定ファイルの話、モデル固有の癖。
